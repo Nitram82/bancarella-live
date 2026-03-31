@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bancarella.live — La tua piazza, in diretta.</title>
+  <meta name="description" content="Il primo marketplace live italiano. Vendi o compra in asta, a prezzo fisso o trattando dal vivo. Pagamento protetto, ritiro a mano, 100% italiano." />
+  <meta property="og:title" content="bancarella.live — La tua piazza, in diretta." />
+  <meta property="og:description" content="Il primo marketplace live italiano. Lista d'attesa aperta — entra subito." />
+  <meta property="og:url" content="https://bancarella.live" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #2A7D4F;
+      --green-dark: #1C5C38;
+      --green-light: #E8F5EE;
+      --red: #C1121F;
+      --cream: #FFFBF5;
+      --cream-dark: #F5EFE4;
+      --brown: #5C4A35;
+      --dark: #1C1C1E;
+      --border: #EDE5D8;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      font-family: var(--sans);
+      color: var(--dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page { max-width: 680px; margin: 0 auto; }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,251,245,0.95);
+      backdrop-filter: blur(8px);
+    }
+    .logo {
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .logo span { color: var(--red); }
+    .badge-live {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+      border-radius: 20px;
+      margin-left: 6px;
+      animation: pulse 2s infinite;
+      vertical-align: middle;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.55} }
+
+    .nav-cta {
+      background: var(--green);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--green-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 56px 24px 40px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+      border: 1px solid #B8DFC9;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(38px, 8vw, 52px);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -1.5px;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green);
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--brown);
+      line-height: 1.65;
+      max-width: 460px;
+      margin: 0 auto 36px;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-wrap {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px 20px;
+      margin: 0 24px 28px;
+    }
+    .countdown-label {
+      font-size: 11px;
+      color: #888;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .countdown-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .time-block { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .time-number {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+      color: #fff;
+      min-width: 56px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-unit { font-size: 10px; color: #777; letter-spacing: 0.09em; text-transform: uppercase; }
+    .time-sep {
+      font-family: var(--serif);
+      font-size: 34px;
+      color: var(--green);
+      font-weight: 700;
+      padding-bottom: 14px;
+      opacity: 0.8;
+    }
+
+    /* ── COUNTER STRIP ── */
+    .counter-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 24px 28px;
+      padding: 14px 20px;
+      background: var(--cream-dark);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .dots { display: flex; gap: 5px; }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      animation: dotpulse 1.8s infinite;
+    }
+    .dot:nth-child(1) { background: var(--green); }
+    .dot:nth-child(2) { background: var(--green-dark); animation-delay: 0.25s; }
+    .dot:nth-child(3) { background: var(--red); animation-delay: 0.5s; }
+    @keyframes dotpulse { 0%,100%{opacity:0.35;transform:scale(0.8)} 50%{opacity:1;transform:scale(1)} }
+    .counter-text { font-size: 13px; color: var(--brown); font-weight: 500; }
+    .counter-text strong { color: var(--dark); font-weight: 700; }
+
+    /* ── FORM ── */
+    .form-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px 24px;
+      margin: 0 24px 36px;
+    }
+    .form-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+    .form-sub {
+      font-size: 13px;
+      color: var(--brown);
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+    .offer-badge {
+      display: inline-block;
+      background: #FFF3CD;
+      color: #856404;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #FFEAA7;
+      margin-bottom: 18px;
+    }
+
+    .type-label { font-size: 12px; font-weight: 600; color: var(--brown); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+    .type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .type-btn {
+      padding: 11px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--cream);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brown);
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .type-btn.active {
+      border-color: var(--green);
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+    .type-btn:hover:not(.active) { border-color: #C0B5A8; background: var(--cream-dark); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brown);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group select {
+      font-family: var(--sans);
+      font-size: 14px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--cream);
+      color: var(--dark);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--green);
+      background: #fff;
+    }
+    .form-group input::placeholder { color: #C0B5A8; }
+
+    .cta-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 8px;
+      letter-spacing: -0.2px;
+    }
+    .cta-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .cta-btn:active { transform: translateY(0); }
+
+    .privacy-note {
+      font-size: 11px;
+      color: #B0A898;
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* ── SUCCESS STATE ── */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 10px 0;
+    }
+    .success-icon {
+      width: 60px; height: 60px;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 28px;
+    }
+    .success-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .success-sub {
+      font-size: 14px;
+      color: var(--brown);
+      line-height: 1.65;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .success-num {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 18px;
+      border-radius: 20px;
+      margin-top: 14px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .section { padding: 0 24px 40px; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 24px;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    .steps { display: flex; flex-direction: column; }
+    .step { display: flex; gap: 16px; padding-bottom: 28px; }
+    .step:last-child { padding-bottom: 0; }
+    .step-left { display: flex; flex-direction: column; align-items: center; flex: 0 0 42px; }
+    .step-num {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-line {
+      flex: 1;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--green) 0%, #EDE5D8 100%);
+      margin-top: 6px;
+      min-height: 24px;
+    }
+    .step:last-child .step-line { display: none; }
+    .step-body { padding-top: 9px; }
+    .step-name { font-weight: 600; font-size: 15px; color: var(--dark); margin-bottom: 5px; }
+    .step-desc { font-size: 13px; color: var(--brown); line-height: 1.65; }
+
+    /* ── PERCHÉ DIVERSO ── */
+    .comp-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .comp-box-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brown);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .comp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #F0EAE0;
+      font-size: 13px;
+      gap: 8px;
+    }
+    .comp-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .comp-name { color: var(--brown); font-weight: 500; flex-shrink: 0; }
+    .comp-miss { color: #C0B5A8; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .comp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .comp-win {
+      background: var(--green-light);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px -2px -2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .comp-win-name { font-weight: 700; font-size: 14px; color: var(--green-dark); }
+    .comp-win-tag { font-size: 12px; font-weight: 600; color: var(--green); }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .diff-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      border-top: 3px solid var(--green);
+    }
+    .diff-card.red { border-top-color: var(--red); }
+    .diff-icon { font-size: 24px; margin-bottom: 10px; }
+    .diff-title { font-weight: 600; font-size: 14px; color: var(--dark); margin-bottom: 5px; }
+    .diff-desc { font-size: 12px; color: var(--brown); line-height: 1.55; }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 28px 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .footer-logo span { color: var(--red); }
+    .footer-tagline { font-size: 13px; color: var(--brown); margin-bottom: 14px; }
+    .footer-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .pill {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--brown);
+      background: var(--cream-dark);
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+    .footer-copy { font-size: 11px; color: #C0B5A8; margin-top: 16px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .form-row { grid-template-columns: 1fr; }
+      .diff-grid { grid-template-columns: 1fr; }
+      .time-number { font-size: 32px; min-width: 44px; }
+      .hero h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a class="logo" href="#">bancarella<span>.live</span><span class="badge-live">PRESTO</span></a>
+    <a class="nav-cta" href="#form">Entra in lista →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">🇮🇹 Lista d'attesa aperta</div>
+    <h1>La tua piazza,<br><em>in diretta.</em></h1>
+    <p class="hero-sub">Il primo marketplace live italiano. Vendi o compra in asta, a prezzo fisso o trattando dal vivo — con pagamento protetto e ritiro a mano.</p>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-wrap">
+    <div class="countdown-label">Lancio tra</div>
+    <div class="countdown-grid">
+      <div class="time-block">
+        <span class="time-number" id="cd-days">00</span>
+        <span class="time-unit">giorni</span>
+      </div>
+      <div class="time-sep">:</div>
+      <div class="time-block">
+        <span class="time-number" id="cd-hours">00</span>
+        <span class="time-unit">ore</span>
+      </div>
+      <div class="time-sep">:</div>
+      <div class="time-block">
+        <span class="time-number" id="cd-mins">00</span>
+        <span class="time-unit">minuti</span>
+      </div>
+      <div class="time-sep">:</div>
+      <div class="time-block">
+        <span class="time-number" id="cd-secs">00</span>
+        <span class="time-unit">secondi</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUNTER -->
+  <div class="counter-strip">
+    <div class="dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    <div class="counter-text">Già <strong id="counter-num">1.247</strong> persone in lista d'attesa</div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-section" id="form">
+    <div id="form-inner">
+      <div class="form-title">Entra in lista d'attesa</div>
+      <p class="form-sub">Sii tra i primi. Accesso prioritario e <strong>0% di commissione per il primo mese</strong> per i primi 500 iscritti.</p>
+      <div class="offer-badge">🎁 Offerta solo per i primi 500 — posti rimasti: <span id="spots-left">253</span></div>
+
+      <div class="type-label">Sei qui per...</div>
+      <div class="type-toggle">
+        <button class="type-btn active" onclick="selectType(this,'venditore')">🏪 Vendere</button>
+        <button class="type-btn" onclick="selectType(this,'acquirente')">🛍️ Comprare</button>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" placeholder="mario@gmail.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="f-phone">WhatsApp</label>
+          <input type="tel" id="f-phone" placeholder="+39 333 000 0000" autocomplete="tel" />
+        </div>
+        <div class="form-group full">
+          <label for="f-city">Città</label>
+          <select id="f-city">
+            <option value="">Seleziona la tua città</option>
+            <option>Milano</option>
+            <option>Roma</option>
+            <option>Napoli</option>
+            <option>Torino</option>
+            <option>Bologna</option>
+            <option>Firenze</option>
+            <option>Palermo</option>
+            <option>Genova</option>
+            <option>Bari</option>
+            <option>Catania</option>
+            <option>Venezia</option>
+            <option>Verona</option>
+            <option>Altra città</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="cta-btn" onclick="submitForm()">Voglio il posto riservato →</button>
+      <p class="privacy-note">Niente spam, promesso. Solo un avviso quando apriamo nella tua città. Disdici quando vuoi.</p>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-state" id="success">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Sei dentro!</div>
+      <p class="success-sub">Ti avvisiamo su WhatsApp ed email non appena apriamo nella tua città. Tienici d'occhio sui social.</p>
+      <span class="success-num" id="success-pos">Sei il #1.248 in lista</span>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="section-label">Come funziona</div>
+    <div class="section-title">Tre minuti e sei in diretta</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-name">Apri la tua bancarella</div>
+          <div class="step-desc">Fotografa l'oggetto, imposta il prezzo o avvia un'asta. Ci vogliono 60 secondi. Niente burocrazia, niente partita IVA.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-name">Vai in diretta o aspetta un'offerta</div>
+          <div class="step-desc">Scegli asta live (brivido puro), prezzo fisso (comodo) o trattativa privata (2 minuti tu e l'acquirente, nessun altro). L'AI ti suggerisce il prezzo giusto basandosi su eBay e annunci simili.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-name">Incassa e consegna</div>
+          <div class="step-desc">Il pagamento è protetto in escrow — i soldi arrivano solo quando l'oggetto è consegnato. Spedisci con corriere integrato oppure accordati per il ritiro a mano con mappa e orario. Zero truffe, zero ansie.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY DIFFERENT -->
+  <section class="section">
+    <div class="section-label">Perché è diverso</div>
+    <div class="section-title">Non l'ennesima app di vendita</div>
+
+    <div class="comp-box">
+      <div class="comp-box-title">Gli altri vs bancarella.live</div>
+      <div class="comp-row">
+        <span class="comp-name">Subito.it</span>
+        <div class="comp-miss">
+          <span class="comp-tag">✗ live</span>
+          <span class="comp-tag">✗ escrow</span>
+          <span class="comp-tag">✗ aste</span>
+        </div>
+      </div>
+      <div class="comp-row">
+        <span class="comp-name">Vinted</span>
+        <div class="comp-miss">
+          <span class="comp-tag">✗ live</span>
+          <span class="comp-tag">✗ aste</span>
+          <span class="comp-tag">✗ multi-categoria</span>
+        </div>
+      </div>
+      <div class="comp-row">
+        <span class="comp-name">Facebook Marketplace</span>
+        <div class="comp-miss">
+          <span class="comp-tag">✗ pagamento</span>
+          <span class="comp-tag">✗ garanzie</span>
+          <span class="comp-tag">✗ live</span>
+        </div>
+      </div>
+      <div class="comp-win">
+        <span class="comp-win-name">bancarella.live</span>
+        <span class="comp-win-tag">✓ tutto questo, insieme</span>
+      </div>
+    </div>
+
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="diff-icon">📡</div>
+        <div class="diff-title">Asta live</div>
+        <div class="diff-desc">Offerte in tempo reale con chat e rilanci istantanei. Il brivido della bancarella vera.</div>
+      </div>
+      <div class="diff-card red">
+        <div class="diff-icon">🤝</div>
+        <div class="diff-title">Trattativa privata</div>
+        <div class="diff-desc">2 minuti di chat one-to-one con l'acquirente. Senza occhi di terzi.</div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">🔒</div>
+        <div class="diff-title">Pagamento protetto</div>
+        <div class="diff-desc">I soldi restano in escrow finché l'oggetto non arriva. Zero truffe, zero rischi.</div>
+      </div>
+      <div class="diff-card red">
+        <div class="diff-icon">🗺️</div>
+        <div class="diff-title">Ritiro a mano</div>
+        <div class="diff-desc">Trova chi vende vicino a te. La mappa GPS è visibile solo dopo l'acquisto.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">bancarella<span>.live</span></div>
+    <div class="footer-tagline">La tua piazza, in diretta.</div>
+    <div class="footer-pills">
+      <span class="pill">🇮🇹 Fatto in Italia</span>
+      <span class="pill">🔒 Pagamento protetto</span>
+      <span class="pill">🚫 Zero truffe</span>
+      <span class="pill">📱 App in arrivo</span>
+    </div>
+    <div class="footer-copy">© 2025 bancarella.live — Tutti i diritti riservati</div>
+  </footer>
+
+</div>
+
+<script>
+  let userType = 'venditore';
+  let signupCount = 1247;
+  let spotsLeft = 253;
+
+  function selectType(btn, type) {
+    userType = type;
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function submitForm() {
+    const email = document.getElementById('f-email').value.trim();
+    const city = document.getElementById('f-city').value;
+    if (!email || !city) {
+      alert('Inserisci almeno email e città per continuare.');
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert('Inserisci un indirizzo email valido.');
+      return;
+    }
+    signupCount++;
+    spotsLeft = Math.max(0, spotsLeft - 1);
+    document.getElementById('counter-num').textContent = signupCount.toLocaleString('it-IT');
+    document.getElementById('spots-left').textContent = spotsLeft;
+    document.getElementById('success-pos').textContent = 'Sei il #' + signupCount.toLocaleString('it-IT') + ' in lista';
+    document.getElementById('form-inner').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+  }
+
+  function updateCountdown() {
+    const launch = new Date('2025-09-15T10:00:00');
+    const now = new Date();
+    const diff = launch - now;
+    if (diff <= 0) {
+      document.querySelector('.countdown-wrap').innerHTML = '<div style="text-align:center;font-size:20px;font-weight:700;color:#fff;padding:8px 0;">Siamo live! 🎉</div>';
+      return;
+    }
+    const pad = n => String(Math.floor(n)).padStart(2, '0');
+    document.getElementById('cd-days').textContent  = pad(diff / 86400000);
+    document.getElementById('cd-hours').textContent = pad((diff % 86400000) / 3600000);
+    document.getElementById('cd-mins').textContent  = pad((diff % 3600000) / 60000);
+    document.getElementById('cd-secs').textContent  = pad((diff % 60000) / 1000);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Simula nuovi iscritti ogni tanto
+  setInterval(() => {
+    if (Math.random() < 0.25) {
+      signupCount++;
+      spotsLeft = Math.max(0, spotsLeft - 1);
+      document.getElementById('counter-num').textContent = signupCount.toLocaleString('it-IT');
+      document.getElementById('spots-left').textContent = spotsLeft;
+    }
+  }, 9000);
+</script>
+</body>
+</html>
